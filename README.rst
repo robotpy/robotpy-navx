@@ -1,7 +1,7 @@
 robotpy-navx
 ============
 
-Python bindings for StudicaLib 2027.0.0-alpha-1, supporting Studica NavX3
+Python bindings for StudicaLib 2027.1.1-beta-1, supporting Studica NavX3
 sensors over CAN and USB.
 
 .. note:: The RobotPy project is not associated with or endorsed by kauailabs or Studica Robotics.

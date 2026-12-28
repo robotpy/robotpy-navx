@@ -1,0 +1,56 @@
+enums:
+  ParsecResolution:
+classes:
+  studica::ParsecScan:
+    attributes:
+      kMaxZones:
+    methods:
+      ParsecScan:
+      Sequence:
+      ZoneCount:
+      GridSize:
+      GetDistance:
+        overloads:
+          int [const]:
+          int, int [const]:
+      GetClosest:
+      RawMillimeters:
+  studica::ParsecConfig:
+    attributes:
+      version:
+      distanceEnabled:
+      canFd:
+      canBitRateSwitch:
+      canId:
+      zoneMask:
+      firmware:
+      outputRateHz:
+      zones:
+  studica::Parsec:
+    methods:
+      Parsec:
+        overloads:
+          int, wpi::CANPort:
+      Usb:
+        overloads:
+          "":
+          UsbPort:
+      FromSerialDevice:
+      IsOpen:
+      IsConnected:
+      GetScan:
+      GetClosestDistance:
+      SetOutputRate:
+      SetResolution:
+      SetRangingFrequency:
+      SetZoneMask:
+      GetConfig:
+        no_release_gil: false
+        doc_append: |
+          :returns: A (status, config) tuple. Config is None on failure.
+        cpp_code: |
+          [](studica::Parsec &self) -> std::tuple<studica::Status, std::optional<studica::ParsecConfig>> {
+            auto result = self.GetConfig();
+            if (!result) return {result.error(), std::nullopt};
+            return {studica::Status::OK, *result};
+          }
