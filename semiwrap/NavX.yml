@@ -100,7 +100,4 @@ classes:
 enums:
   NavxMessage:
     doc: "Message groups the NavX3 can stream. Combine with ``|``."
-    inline_code: |
-      .def("__or__", [](studica::NavxMessage a, studica::NavxMessage b) {
-        return a | b;
-      }, py::is_operator())
+    is_flag: true

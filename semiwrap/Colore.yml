@@ -1,0 +1,67 @@
+enums:
+  ColoreMeasureMode:
+  ColoreConfigItem:
+classes:
+  studica::Chromaticity:
+    attributes:
+      x:
+      y:
+  studica::ColoreReading:
+    attributes:
+      x:
+      y:
+      z:
+      sequence:
+    methods:
+      ToColor:
+      GetChromaticity:
+      DistanceTo:
+  studica::ColoreMatch:
+    attributes:
+      name:
+      confidence:
+      distance:
+  studica::Colore:
+    methods:
+      Colore:
+        overloads:
+          int, wpi::CANPort:
+      Usb:
+        overloads:
+          "":
+          UsbPort:
+      FromSerialDevice:
+      IsOpen:
+      IsConnected:
+      GetColor:
+      SetSampleTime:
+      SetLedBrightness:
+      SetStatusLed:
+      SetMeasureMode:
+      SetFixedDistance:
+      GetConfigValue:
+        no_release_gil: false
+        doc_append: |
+          :returns: A (status, value) tuple. The value is None on failure.
+        cpp_code: |
+          [](studica::Colore &self, studica::ColoreConfigItem item) -> std::tuple<studica::Status, std::optional<uint32_t>> {
+            auto result = self.GetConfigValue(item);
+            if (!result) return {result.error(), std::nullopt};
+            return {studica::Status::OK, *result};
+          }
+      GetFirmwareVersion:
+        no_release_gil: false
+        doc_append: |
+          :returns: A (status, firmware) tuple. Firmware is None on failure.
+        cpp_code: |
+          [](studica::Colore &self) -> std::tuple<studica::Status, std::optional<studica::FirmwareVersion>> {
+            auto result = self.GetFirmwareVersion();
+            if (!result) return {result.error(), std::nullopt};
+            return {studica::Status::OK, *result};
+          }
+      LearnColor:
+      AddColor:
+      RemoveColor:
+      ClearColors:
+      SetMatchThreshold:
+      GetMatch:

@@ -158,11 +158,3 @@ def test_commands():
     assert imu.use9AxisYaw(True) == navx.Status.OK
     assert imu.use9AxisYaw(False) == navx.Status.OK
     assert imu.setOutputRate(0) == navx.Status.INVALID_ARGUMENT
-
-
-def test_can_bus():
-    for mode in (navx.CanBusMode.FD_5MBPS, navx.CanBusMode.CLASSIC):
-        assert (
-            navx.CanBus.requestMode(wpilib.CANPort.CAN_S0, mode, 0.0) == navx.Status.OK
-        )
-        assert navx.CanBus.getMode(wpilib.CANPort.CAN_S0) == mode

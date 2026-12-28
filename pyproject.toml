@@ -3,10 +3,10 @@ build-backend = "hatchling.build"
 requires = [
     "hatchling",
     "hatch-vcs",
-    "semiwrap~=0.8.1",
+    "semiwrap~=0.10.1",
     "hatch-meson~=0.1.0",
     "hatch-robotpy~=0.2.1",
-    "wpilib~=2027.0.0a8",
+    "wpilib~=2027.1.0b1",
 ]
 
 
@@ -16,7 +16,7 @@ dynamic = ["version"]
 description = "Python wrapper for Studica NavX sensor"
 license = "BSD-3-Clause"
 dependencies = [
-    "wpilib>=2027.0.0a8,<2028",
+    "wpilib>=2027.1.0b1,<2028",
 ]
 
 [[project.authors]]
@@ -41,7 +41,7 @@ packages = ["navx"]
 artifact_id = "StudicaLib-cpp"
 group_id = "com.studica.frc"
 repo_url = "https://dev.studica.com/maven/release/2027"
-version = "2027.0.0-alpha-1"
+version = "2027.1.1-beta-1"
 staticlibs = ["StudicaLib"]
 extract_to = "lib"
 
@@ -49,7 +49,7 @@ extract_to = "lib"
 artifact_id = "StudicaLib-driver"
 group_id = "com.studica.frc"
 repo_url = "https://dev.studica.com/maven/release/2027"
-version = "2027.0.0-alpha-1"
+version = "2027.1.1-beta-1"
 staticlibs = ["StudicaLibDriver"]
 extract_to = "lib"
 
@@ -76,8 +76,9 @@ includes = [
 ]
 
 [tool.semiwrap.extension_modules."navx._navx".headers]
-CanBus = "studica/CanBus.hpp"
+Colore = "studica/Colore.hpp"
 FirmwareVersion = "studica/FirmwareVersion.hpp"
 NavX = "studica/Navx.hpp"
+Parsec = "studica/Parsec.hpp"
 Status = "studica/Status.hpp"
 UsbPort = "studica/UsbPort.hpp"

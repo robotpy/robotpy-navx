@@ -2,7 +2,7 @@ NavX API
 ========
 
 This package is not installed on the robot by default. These bindings use
-StudicaLib 2027.0.0-alpha-1 and require RobotPy 2027.
+StudicaLib 2027.1.1-beta-1 and require RobotPy 2027.
 
 Opening a NavX3
 ---------------
@@ -84,14 +84,47 @@ The sensor UUID contains three 32-bit integers. ``selfTest()`` returns a
 ``SelfTestResult``; it blocks for several seconds and interrupts sensor data.
 Keep the robot still and do not run it in a periodic control loop.
 
-CAN bus configuration
----------------------
+Colore colour sensor
+--------------------
 
-``CanBus.requestMode(port, mode, timeout=3.0)`` returns ``Status``.
-Call it once at startup, before opening devices, if you need to switch between
-``CanBusMode.CLASSIC`` and ``CanBusMode.FD_5MBPS``. Switching briefly interrupts
-the entire bus; every device on an FD bus must support CAN FD.
-``CanBus.getMode(port)`` returns a ``CanBusMode`` or ``None`` if unknown.
+The ``Colore`` class reads a Studica Colore sensor over CAN or USB. Readings
+are reported in CIE XYZ and can be converted to an sRGB colour or compared
+against learned chromaticities.
+
+.. code-block:: python
+
+    sensor = navx.Colore(1, bus=wpilib.CANPort.CAN_S0)
+    reading = sensor.getColor()
+    if reading is not None:
+        print(reading.toColor())
+        chromaticity = reading.getChromaticity()
+
+The reading is ``None`` when no recent sample is available. Use
+``learnColor(name)`` while the target is in view, then ``addColor(name,
+chromaticity)`` at startup to restore saved matches. ``getMatch()`` returns a
+``ColoreMatch`` or ``None``. Commands return ``Status``; configuration queries
+``getConfigValue()`` and ``getFirmwareVersion()`` return ``(Status, value)``.
+
+Parsec distance sensor
+----------------------
+
+The ``Parsec`` class reads a multi-zone time-of-flight sensor over CAN or USB.
+A scan contains 16 zones (4×4) or 64 zones (8×8); zone indices are row-major.
+
+.. code-block:: python
+
+    sensor = navx.Parsec(2, bus=wpilib.CANPort.CAN_S0)
+    scan = sensor.getScan()
+    if scan is not None:
+        print(scan.getClosest())
+        print(scan.getDistance(0))
+        print(scan.getDistance(0, 0))
+
+Distances are ``millimeter`` quantities; an unavailable reading is ``None``.
+Use ``setResolution()``, ``setRangingFrequency()``, ``setOutputRate()``, and
+``setZoneMask()`` to configure streaming. ``getConfig()`` returns
+``(Status, config_or_None)``. ``ParsecConfig`` reports the supported settings
+and optional device information.
 
 API reference
 -------------
@@ -136,10 +169,42 @@ API reference
     :members:
     :undoc-members:
 
-.. autoclass:: navx.CanBus
+.. autoclass:: navx.Colore
     :members:
     :undoc-members:
 
-.. autoclass:: navx.CanBusMode
+.. autoclass:: navx.ColoreReading
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.Chromaticity
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.ColoreMatch
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.ColoreMeasureMode
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.ColoreConfigItem
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.Parsec
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.ParsecScan
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.ParsecConfig
+    :members:
+    :undoc-members:
+
+.. autoclass:: navx.ParsecResolution
     :members:
     :undoc-members:
